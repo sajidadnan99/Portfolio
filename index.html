@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S M Sajid Adnan — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #F8F9FB;
+  --white: #FFFFFF;
+  --surface: #F2F4F7;
+  --border: #E4E7EC;
+  --text: #101828;
+  --muted: #667085;
+  --hint: #98A2B3;
+  --accent: #2563EB;
+  --accent-light: #EFF6FF;
+  --accent-mid: #BFDBFE;
+  --green: #12B76A;
+  --green-light: #ECFDF3;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(248,249,251,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 5%;
+  height: 64px;
+}
+.nav-logo {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.05em;
+  color: var(--text); text-decoration: none;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--muted);
+  font-size: 12px; font-weight: 500; letter-spacing: 0.03em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 18px;
+  background: var(--accent); color: #fff;
+  text-decoration: none; font-size: 12px; font-weight: 600;
+  border-radius: 8px; transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.88; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 80px 5% 0;
+  gap: 5%;
+}
+.hero-left { flex: 1; max-width: 560px; }
+.hero-right { flex: 1; display: flex; justify-content: flex-end; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 14px;
+  background: var(--green-light); border: 1px solid #A7F3D0;
+  border-radius: 20px; font-size: 11px; color: #065F46;
+  font-weight: 600; letter-spacing: 0.04em; margin-bottom: 2rem;
+}
+.badge::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green); flex-shrink: 0;
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+h1.hero-name {
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  font-weight: 700; line-height: 1.1;
+  letter-spacing: -0.03em; margin-bottom: 1rem; color: var(--text);
+}
+h1.hero-name span { color: var(--accent); }
+.hero-role {
+  font-size: 13px; color: var(--muted); font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.5rem;
+}
+.hero-bio {
+  font-size: 15px; color: var(--muted); line-height: 1.85;
+  font-weight: 400; margin-bottom: 2.5rem; max-width: 500px;
+}
+.hero-bio strong { color: var(--text); font-weight: 600; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 3rem; }
+.btn-blue {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; background: var(--accent); color: #fff;
+  text-decoration: none; font-size: 13px; font-weight: 600;
+  border-radius: 10px; transition: opacity 0.2s, transform 0.15s;
+}
+.btn-blue:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; border: 1.5px solid var(--border);
+  color: var(--text); text-decoration: none;
+  font-size: 13px; font-weight: 500; border-radius: 10px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+.hero-stats { display: flex; gap: 2.5rem; }
+.hstat-num { font-size: 1.7rem; font-weight: 700; color: var(--text); line-height: 1; margin-bottom: 4px; }
+.hstat-num span { color: var(--accent); }
+.hstat-lbl { font-size: 11px; color: var(--hint); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* hero card */
+.hero-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 20px; padding: 2rem; width: 340px;
+  box-shadow: 0 4px 24px rgba(16,24,40,0.06);
+}
+.hc-top { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; }
+.hc-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent-light); border: 2px solid var(--accent-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; color: var(--accent); flex-shrink: 0;
+}
+.hc-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.hc-sub { font-size: 11px; color: var(--muted); }
+.hc-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+.hc-row-label { color: var(--muted); font-weight: 500; }
+.hc-row-val { color: var(--text); font-weight: 600; text-align: right; }
+.hc-tag {
+  display: inline-block; padding: 3px 10px;
+  background: var(--accent-light); color: var(--accent);
+  border-radius: 20px; font-size: 11px; font-weight: 600;
+}
+
+/* ── SECTION BASE ── */
+section { padding: 6rem 5%; }
+.s-eyebrow {
+  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 0.6rem;
+}
+.s-title {
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 700; letter-spacing: -0.02em; line-height: 1.2;
+  margin-bottom: 0.7rem; color: var(--text);
+}
+.s-sub {
+  font-size: 14px; color: var(--muted); max-width: 520px;
+  line-height: 1.8; font-weight: 400; margin-bottom: 3rem;
+}
+.s-header { margin-bottom: 3rem; }
+
+/* ── ABOUT ── */
+#about { background: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: start; }
+.about-p { font-size: 14px; color: var(--muted); line-height: 1.9; margin-bottom: 1.1rem; font-weight: 400; }
+.about-p strong { color: var(--text); font-weight: 600; }
+.skill-block { margin-bottom: 1.8rem; }
+.skill-lbl { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.7rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  padding: 4px 12px; border: 1px solid var(--border);
+  border-radius: 6px; font-size: 11px; color: var(--muted);
+  font-weight: 500; background: var(--bg);
+}
+
+/* ── EXPERIENCE ── */
+#experience { background: var(--bg); }
+.exp-list { display: flex; flex-direction: column; gap: 0; }
+.exp-item {
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 3rem; padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+}
+.exp-item:last-child { border-bottom: 1px solid var(--border); }
+.exp-co { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 3px; }
+.exp-period { font-size: 11px; color: var(--hint); font-weight: 400; }
+.exp-role { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.exp-type-badge {
+  display: inline-block; padding: 3px 10px;
+  background: var(--surface); border-radius: 20px;
+  font-size: 10px; color: var(--muted); font-weight: 600; margin-bottom: 1rem;
+}
+.exp-pts { list-style: none; }
+.exp-pts li {
+  font-size: 13px; color: var(--muted); padding: 3px 0 3px 16px;
+  position: relative; font-weight: 400; line-height: 1.7;
+}
+.exp-pts li::before { content: ''; position: absolute; left: 0; top: 12px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-mid); }
+
+/* ── STATS BAND ── */
+.stats-band {
+  background: var(--accent); padding: 4rem 5%;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px;
+}
+.stat-item { text-align: center; padding: 0.5rem; }
+.stat-num { font-size: 2rem; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 6px; }
+.stat-lbl { font-size: 11px; color: rgba(255,255,255,0.7); font-weight: 500; line-height: 1.4; }
+
+/* ── CREDENTIALS ── */
+#credentials { background: var(--white); }
+
+/* CERT CAROUSEL */
+.carousel-wrap { position: relative; overflow: hidden; }
+.carousel-track {
+  display: flex; gap: 1.5rem;
+  transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+  will-change: transform;
+}
+.cert-card {
+  flex: 0 0 calc(33.333% - 1rem);
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  text-decoration: none; display: block;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.cert-card:hover { box-shadow: 0 8px 32px rgba(37,99,235,0.12); transform: translateY(-3px); }
+.cert-img {
+  width: 100%; height: 190px; overflow: hidden;
+  background: var(--surface); display: flex;
+  align-items: center; justify-content: center;
+}
+.cert-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.cert-fallback {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--hint); font-size: 11px; font-weight: 500; text-align: center;
+}
+.cert-fallback svg { opacity: 0.4; }
+.cert-body { padding: 1rem 1.2rem; }
+.cert-org { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.cert-name { font-size: 13px; color: var(--text); font-weight: 600; line-height: 1.4; }
+.cert-hint { font-size: 11px; color: var(--hint); margin-top: 4px; }
+
+.carousel-nav {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; margin-top: 2rem;
+}
+.carr-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--white); border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: border-color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+.carr-btn:hover { border-color: var(--accent); background: var(--accent-light); }
+.carr-btn svg { width: 16px; height: 16px; stroke: var(--text); fill: none; stroke-width: 2; }
+.carr-btn:hover svg { stroke: var(--accent); }
+.carr-dots { display: flex; gap: 6px; }
+.carr-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--border); cursor: pointer; transition: background 0.2s, transform 0.2s;
+}
+.carr-dot.active { background: var(--accent); transform: scale(1.3); }
+
+/* TRAINING CARDS */
+.training-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-top: 3rem; }
+.tr-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.6rem; border-left: 3px solid var(--accent);
+  transition: box-shadow 0.2s;
+}
+.tr-card:hover { box-shadow: 0 4px 20px rgba(37,99,235,0.08); }
+.tr-org { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.tr-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; line-height: 1.3; }
+.tr-desc { font-size: 12px; color: var(--muted); line-height: 1.7; font-weight: 400; }
+
+/* ── BEYOND ── */
+#beyond { background: var(--bg); }
+.beyond-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+.beyond-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+  padding: 2rem 1.5rem; text-align: center; transition: box-shadow 0.2s, transform 0.2s;
+}
+.beyond-card:hover { box-shadow: 0 6px 24px rgba(37,99,235,0.09); transform: translateY(-2px); }
+.beyond-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: var(--accent-light); display: flex; align-items: center;
+  justify-content: center; margin: 0 auto 1.2rem;
+}
+.beyond-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+.beyond-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+.beyond-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ── CONTACT ── */
+#contact { background: var(--white); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.contact-quote {
+  font-size: 1.1rem; font-style: italic; font-weight: 400; color: var(--muted);
+  line-height: 1.7; margin-bottom: 2rem;
+  padding-left: 1.2rem; border-left: 3px solid var(--accent);
+}
+.contact-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 1rem 0; border-bottom: 1px solid var(--border);
+  text-decoration: none; color: var(--text); transition: color 0.2s;
+}
+.contact-row:hover { color: var(--accent); }
+.contact-icon {
+  width: 38px; height: 38px; background: var(--accent-light); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.contact-icon svg { width: 16px; height: 16px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+.contact-type { font-size: 10px; color: var(--hint); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+.contact-val { font-size: 13px; font-weight: 600; }
+.contact-map {
+  background: var(--surface); border-radius: 16px;
+  height: 280px; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 12px; border: 1px solid var(--border);
+}
+.contact-map svg { width: 40px; height: 40px; stroke: var(--accent-mid); fill: none; stroke-width: 1.2; }
+.contact-map p { font-size: 13px; color: var(--muted); font-weight: 500; }
+.contact-map strong { font-size: 15px; color: var(--text); font-weight: 700; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--text); color: rgba(255,255,255,0.4);
+  text-align: center; padding: 2rem 5%;
+  font-size: 12px; letter-spacing: 0.05em; font-weight: 400;
+}
+footer span { color: rgba(255,255,255,0.7); }
+
+/* ── FADE IN ── */
+.fi { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fi.on { opacity: 1; transform: none; }
+.fi-d1 { transition-delay: 0.1s; } .fi-d2 { transition-delay: 0.2s; } .fi-d3 { transition-delay: 0.3s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  nav { padding: 0 5%; }
+  .nav-links, .nav-cta { display: none; }
+  .hero { flex-direction: column; padding: 100px 5% 4rem; gap: 3rem; }
+  .hero-right { justify-content: flex-start; }
+  .hero-card { width: 100%; max-width: 400px; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .stats-band { grid-template-columns: repeat(3,1fr); gap: 2rem; padding: 3rem 5%; }
+  .cert-card { flex: 0 0 calc(50% - 0.75rem); }
+  .training-grid { grid-template-columns: 1fr; }
+  .beyond-grid { grid-template-columns: repeat(2,1fr); }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 560px) {
+  .cert-card { flex: 0 0 100%; }
+  .stats-band { grid-template-columns: repeat(2,1fr); }
+  .beyond-grid { grid-template-columns: repeat(2,1fr); }
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#top">Sajid <span>Adnan</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#beyond">Beyond Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:sajidadnan99@gmail.com">Say hello</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-left">
+    <div class="badge">Currently at British American Tobacco Bangladesh</div>
+    <h1 class="hero-name">S M Sajid<br><span>Adnan</span></h1>
+    <p class="hero-role">Compliance · Operations · Business Professional</p>
+    <p class="hero-bio">
+      I'm someone who genuinely cares about getting things <strong>right</strong> — not just done. In under a year, I've worked in compliance, legal operations, and strategic outreach, across some of Bangladesh's most recognised institutions.
+    </p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn-blue">View my work</a>
+      <a href="https://www.linkedin.com/in/sajid-adnan-12bb2019b/" target="_blank" class="btn-outline">LinkedIn →</a>
+    </div>
+    <div class="hero-stats">
+      <div><p class="hstat-num">800<span>+</span></p><p class="hstat-lbl">Cases managed</p></div>
+      <div><p class="hstat-num">20<span>%</span></p><p class="hstat-lbl">Outreach lift</p></div>
+      <div><p class="hstat-num">2</p><p class="hstat-lbl">Countries in scope</p></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hc-top">
+        <div class="hc-avatar">SA</div>
+        <div>
+          <p class="hc-name">S M Sajid Adnan</p>
+          <p class="hc-sub">Compliance Officer · BAT Bangladesh</p>
+        </div>
+      </div>
+      <div class="hc-row"><span class="hc-row-label">Education</span><span class="hc-row-val">University of Dhaka<br><span style="font-weight:400;font-size:11px;color:var(--hint)">BBA · CGPA 3.37</span></span></div>
+      <div class="hc-row"><span class="hc-row-label">Location</span><span class="hc-row-val">Dhaka, Bangladesh</span></div>
+      <div class="hc-row"><span class="hc-row-label">Status</span><span class="hc-row-val"><span class="hc-tag">Open to opportunities</span></span></div>
+      <div class="hc-row"><span class="hc-row-label">LinkedIn</span><span class="hc-row-val"><a href="https://www.linkedin.com/in/sajid-adnan-12bb2019b/" target="_blank" style="color:var(--accent);font-size:11px;font-weight:500;">View profile →</a></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="s-header fi">
+    <p class="s-eyebrow">Who I am</p>
+    <h2 class="s-title">A business graduate who took<br>the road less travelled</h2>
+    <p class="s-sub">My background is in Tourism and Hospitality Management — which is a lot more rigorous than it sounds, and gave me skills most "traditional" finance grads don't always have.</p>
+  </div>
+  <div class="about-grid">
+    <div class="fi fi-d1">
+      <p class="about-p">My degree is from the <strong>University of Dhaka</strong> — one of the country's most competitive universities. That background gave me a sharp instinct for people, cross-cultural communication, and staying calm when processes get messy.</p>
+      <p class="about-p">Within my first year of working life, I've been inside a legal MIS department at <strong>IDLC Finance</strong>, represented Bangladesh in cross-border youth dialogue, helped a US-partnered programme improve outreach rates by <strong>20%</strong>, and landed a compliance role at <strong>British American Tobacco Bangladesh</strong> — handling SOX testing, IFRS reconciliations, and risk monitoring across two countries.</p>
+      <p class="about-p">I'm not from a classic finance background — I think that actually helps. I ask questions others assume are already answered. I communicate clearly. And I take <strong>ownership of outcomes</strong>, not just tasks.</p>
+    </div>
+    <div class="fi fi-d2">
+      <div class="skill-block">
+        <p class="skill-lbl">Technical tools</p>
+        <div class="tags">
+          <span class="tag">Microsoft Excel</span><span class="tag">Power BI</span><span class="tag">SAP</span>
+          <span class="tag">PowerPoint</span><span class="tag">Canva</span><span class="tag">Figma</span>
+          <span class="tag">Retool</span><span class="tag">OLS</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <p class="skill-lbl">Domain knowledge</p>
+        <div class="tags">
+          <span class="tag">SOX Compliance</span><span class="tag">IFRS</span><span class="tag">Internal Audit</span>
+          <span class="tag">Risk Management</span><span class="tag">GL Reconciliation</span><span class="tag">Legal MIS</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <p class="skill-lbl">How I work with people</p>
+        <div class="tags">
+          <span class="tag">Cross-functional collaboration</span><span class="tag">Stakeholder management</span>
+          <span class="tag">Clear communication</span><span class="tag">Problem solving</span><span class="tag">Adaptability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="s-header fi">
+    <p class="s-eyebrow">Work experience</p>
+    <h2 class="s-title">Where I've shown up</h2>
+    <p class="s-sub">Three roles in under a year — each one different, each one chosen deliberately.</p>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item fi">
+      <div>
+        <p class="exp-co">British American Tobacco</p>
+        <p class="exp-period">Oct 2025 — Present</p>
+      </div>
+      <div>
+        <p class="exp-role">Compliance Officer, Corporate Finance</p>
+        <span class="exp-type-badge">Full-time · Contractual</span>
+        <ul class="exp-pts">
+          <li>Running SOX control tests and ensuring group internal control standards are actually met — not just ticked off</li>
+          <li>Reviewing GL reconciliations and validating financial accuracy against IFRS requirements</li>
+          <li>Managing the Risk Register and tracking compliance risks across Bangladesh and Sri Lanka</li>
+          <li>Supporting internal audits and making sure issues get resolved on time</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item fi">
+      <div>
+        <p class="exp-co">Excelerate × Saint Louis University</p>
+        <p class="exp-period">Jul 2025 — Aug 2025</p>
+      </div>
+      <div>
+        <p class="exp-role">Intern, Strategic Outreach</p>
+        <span class="exp-type-badge">Programme Internship · 4 weeks</span>
+        <ul class="exp-pts">
+          <li>Selected from a competitive pool — this wasn't handed to me</li>
+          <li>Conducted research and SWOT analysis on 15+ potential employer partners</li>
+          <li>Created outreach materials that lifted response rates by 20%</li>
+          <li>Collaborated in a 5-person team to test strategies and present a development plan</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item fi">
+      <div>
+        <p class="exp-co">IDLC Finance PLC</p>
+        <p class="exp-period">Feb 2025 — May 2025</p>
+      </div>
+      <div>
+        <p class="exp-role">Intern, Legal MIS Department</p>
+        <span class="exp-type-badge">Internship · 3 months</span>
+        <ul class="exp-pts">
+          <li>Managed the OLS system — 800+ case files scanned, updated, and documented</li>
+          <li>Tracked and processed 90+ legal invoices with full policy compliance</li>
+          <li>Communicated directly with legal service providers on billing and case updates</li>
+          <li>Maintained audit-ready legal records across cross-functional teams</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item fi">
+      <div>
+        <p class="exp-co">FBS Music Wing</p>
+        <p class="exp-period">Sep 2023 — Sep 2024</p>
+      </div>
+      <div>
+        <p class="exp-role">Assistant Head of Performance</p>
+        <span class="exp-type-badge">Leadership · Extracurricular</span>
+        <ul class="exp-pts">
+          <li>Led a 15-person team across 3 major campus events with 1,000+ attendees</li>
+          <li>Managed logistics for 6+ music bands and 3 celebrity guest performers</li>
+          <li>Oversaw full budgeting and scheduling — no overruns, no chaos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stat-item"><p class="stat-num">800+</p><p class="stat-lbl">Legal case files managed</p></div>
+  <div class="stat-item"><p class="stat-num">90+</p><p class="stat-lbl">Invoices processed</p></div>
+  <div class="stat-item"><p class="stat-num">20%</p><p class="stat-lbl">Outreach rate lifted</p></div>
+  <div class="stat-item"><p class="stat-num">15+</p><p class="stat-lbl">Employer partners researched</p></div>
+  <div class="stat-item"><p class="stat-num">2</p><p class="stat-lbl">Countries in compliance scope</p></div>
+  <div class="stat-item"><p class="stat-num">1,000+</p><p class="stat-lbl">Event attendees managed</p></div>
+</div>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="s-header fi">
+    <p class="s-eyebrow">Certifications & training</p>
+    <h2 class="s-title">I keep learning — on purpose</h2>
+    <p class="s-sub">Every certificate here was earned during active job hunting or alongside a full-time role. I believe in building skills before you need them.</p>
+  </div>
+
+  <!-- CAROUSEL -->
+  <div class="carousel-wrap fi">
+    <div class="carousel-track" id="cTrack">
+      <a class="cert-card" href="https://drive.google.com/file/d/1tKQcxtYFHPe38cBMwXX7lYja-kN6i0WB/view?usp=sharing" target="_blank">
+        <div class="cert-img">
+          <img src="https://drive.google.com/thumbnail?id=1tKQcxtYFHPe38cBMwXX7lYja-kN6i0WB&sz=w600" alt="Greenaugurate" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=cert-fallback><svg width=32 height=32 viewBox=\'0 0 24 24\' fill=none stroke=currentColor stroke-width=1.5><rect x=5 y=2 width=14 height=20 rx=2/><path d=\'M9 7h6M9 11h6M9 15h4\'/></svg><span>View Certificate</span></div>'">
+        </div>
+        <div class="cert-body">
+          <p class="cert-org">Greenaugurate · Unbolt Academy</p>
+          <p class="cert-name">Product Management Bootcamp</p>
+          <p class="cert-hint">Tap to view full certificate →</p>
+        </div>
+      </a>
+      <a class="cert-card" href="https://drive.google.com/file/d/1QYZ1FwpmuHWrJ6jU02LAnFbYSfvqFzJW/view?usp=sharing" target="_blank">
+        <div class="cert-img">
+          <img src="https://drive.google.com/thumbnail?id=1QYZ1FwpmuHWrJ6jU02LAnFbYSfvqFzJW&sz=w600" alt="PepsiCo" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=cert-fallback><svg width=32 height=32 viewBox=\'0 0 24 24\' fill=none stroke=currentColor stroke-width=1.5><rect x=5 y=2 width=14 height=20 rx=2/><path d=\'M9 7h6M9 11h6M9 15h4\'/></svg><span>View Certificate</span></div>'">
+        </div>
+        <div class="cert-body">
+          <p class="cert-org">Forage × PepsiCo</p>
+          <p class="cert-name">Sales Job Simulation</p>
+          <p class="cert-hint">Tap to view full certificate →</p>
+        </div>
+      </a>
+      <a class="cert-card" href="https://drive.google.com/file/d/1sCeRIMTiKsGCmXLwD_R67OfjwuwT9xGz/view?usp=sharing" target="_blank">
+        <div class="cert-img">
+          <img src="https://drive.google.com/thumbnail?id=1sCeRIMTiKsGCmXLwD_R67OfjwuwT9xGz&sz=w600" alt="Careers in Tourism" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=cert-fallback><svg width=32 height=32 viewBox=\'0 0 24 24\' fill=none stroke=currentColor stroke-width=1.5><rect x=5 y=2 width=14 height=20 rx=2/><path d=\'M9 7h6M9 11h6M9 15h4\'/></svg><span>View Certificate</span></div>'">
+        </div>
+        <div class="cert-body">
+          <p class="cert-org">Forage × Careers in Tourism</p>
+          <p class="cert-name">Customer Support Job Simulation</p>
+          <p class="cert-hint">Tap to view full certificate →</p>
+        </div>
+      </a>
+      <a class="cert-card" href="https://drive.google.com/file/d/1MM0X3EWqXpHJpatQWSnzyPhNBmENu5Vy/view?usp=sharing" target="_blank">
+        <div class="cert-img">
+          <img src="https://drive.google.com/thumbnail?id=1MM0X3EWqXpHJpatQWSnzyPhNBmENu5Vy&sz=w600" alt="Google" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=cert-fallback><svg width=32 height=32 viewBox=\'0 0 24 24\' fill=none stroke=currentColor stroke-width=1.5><rect x=5 y=2 width=14 height=20 rx=2/><path d=\'M9 7h6M9 11h6M9 15h4\'/></svg><span>View Certificate</span></div>'">
+        </div>
+        <div class="cert-body">
+          <p class="cert-org">Google</p>
+          <p class="cert-name">Fundamentals of Digital Marketing</p>
+          <p class="cert-hint">Tap to view full certificate →</p>
+        </div>
+      </a>
+      <a class="cert-card" href="https://drive.google.com/file/d/1PbbSVORFIyLfsnbcVcWy6inEsfv223Ch/view?usp=sharing" target="_blank">
+        <div class="cert-img">
+          <img src="https://drive.google.com/thumbnail?id=1PbbSVORFIyLfsnbcVcWy6inEsfv223Ch&sz=w600" alt="BD Skills" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=cert-fallback><svg width=32 height=32 viewBox=\'0 0 24 24\' fill=none stroke=currentColor stroke-width=1.5><rect x=5 y=2 width=14 height=20 rx=2/><path d=\'M9 7h6M9 11h6M9 15h4\'/></svg><span>View Certificate</span></div>'">
+        </div>
+        <div class="cert-body">
+          <p class="cert-org">BD Skills</p>
+          <p class="cert-name">Customer Service Development</p>
+          <p class="cert-hint">Tap to view full certificate →</p>
+        </div>
+      </a>
+      <a class="cert-card" href="https://drive.google.com/file/d/1XmXUigK0L0uL4F4VRm01C916Qr7qM0FQ/view?usp=sharing" target="_blank">
+        <div class="cert-img">
+          <img src="https://drive.google.com/thumbnail?id=1XmXUigK0L0uL4F4VRm01C916Qr7qM0FQ&sz=w600" alt="Microsoft" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=cert-fallback><svg width=32 height=32 viewBox=\'0 0 24 24\' fill=none stroke=currentColor stroke-width=1.5><rect x=5 y=2 width=14 height=20 rx=2/><path d=\'M9 7h6M9 11h6M9 15h4\'/></svg><span>View Certificate</span></div>'">
+        </div>
+        <div class="cert-body">
+          <p class="cert-org">Microsoft</p>
+          <p class="cert-name">Power Up Program — Cohort 25</p>
+          <p class="cert-hint">Tap to view full certificate →</p>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="carousel-nav">
+    <button class="carr-btn" id="cPrev" aria-label="Previous">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="carr-dots" id="cDots"></div>
+    <button class="carr-btn" id="cNext" aria-label="Next">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <div class="training-grid fi">
+    <div class="tr-card">
+      <p class="tr-org">Microsoft · Jul–Aug 2025</p>
+      <p class="tr-name">Power Up Program — Cohort 25</p>
+      <p class="tr-desc">Selected among global participants for an 8-week programme. Built chatbots and autonomous agents through hands-on training in conversation design, prompt engineering, and automation logic.</p>
+    </div>
+    <div class="tr-card">
+      <p class="tr-org">Unbolt Academy</p>
+      <p class="tr-name">Product Management Bootcamp</p>
+      <p class="tr-desc">Product lifecycle thinking, stakeholder alignment, and go-to-market fundamentals — useful for understanding how decisions get made in fast-moving organisations.</p>
+    </div>
+    <div class="tr-card">
+      <p class="tr-org">Forage × PepsiCo</p>
+      <p class="tr-name">Sales Job Simulation</p>
+      <p class="tr-desc">A real-world simulation of commercial strategy and client-facing problem solving, developed by PepsiCo. Exposure to how a global FMCG brand approaches sales.</p>
+    </div>
+    <div class="tr-card">
+      <p class="tr-org">Google</p>
+      <p class="tr-name">Fundamentals of Digital Marketing</p>
+      <p class="tr-desc">Google-certified. Covers SEO, analytics, social campaigns, and content strategy — skills I apply when building my own LinkedIn presence and personal brand.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BEYOND -->
+<section id="beyond">
+  <div class="s-header fi">
+    <p class="s-eyebrow">Beyond the job title</p>
+    <h2 class="s-title">What makes me me</h2>
+    <p class="s-sub">The most interesting professionals are shaped by more than their job descriptions.</p>
+  </div>
+  <div class="beyond-grid fi">
+    <div class="beyond-card">
+      <div class="beyond-icon">
+        <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.82v6.36a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+      </div>
+      <p class="beyond-title">Cinematography</p>
+      <p class="beyond-desc">Drawn to how stories are told visually — light, framing, composition. It's made me a better communicator in every medium.</p>
+    </div>
+    <div class="beyond-card">
+      <div class="beyond-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <p class="beyond-title">Cinema</p>
+      <p class="beyond-desc">The Pursuit of Happyness, Rocky Balboa — films about getting back up. They shape how I think about grit and long-term purpose.</p>
+    </div>
+    <div class="beyond-card">
+      <div class="beyond-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+      </div>
+      <p class="beyond-title">Music</p>
+      <p class="beyond-desc">I play instruments and sing. Music teaches you to listen before you respond — a skill that transfers everywhere.</p>
+    </div>
+    <div class="beyond-card">
+      <div class="beyond-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+      </div>
+      <p class="beyond-title">Global dialogue</p>
+      <p class="beyond-desc">Represented Bangladesh at the 3rd Nepal–Bangladesh Youth Conclave, discussing SDGs across borders.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="s-header fi">
+    <p class="s-eyebrow">Get in touch</p>
+    <h2 class="s-title">Let's have a real conversation</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="fi">
+      <p class="contact-quote">"I'm open to conversations about meaningful work — whether that's a role, a collaboration, or just an interesting exchange of ideas. Reach out, I respond."</p>
+      <a class="contact-row" href="mailto:sajidadnan99@gmail.com">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><p class="contact-type">Email</p><p class="contact-val">sajidadnan99@gmail.com</p></div>
+      </a>
+      <a class="contact-row" href="tel:+8801773757200">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92v2z"/></svg></div>
+        <div><p class="contact-type">Phone</p><p class="contact-val">+880 1773 757200</p></div>
+      </a>
+      <a class="contact-row" href="https://www.linkedin.com/in/sajid-adnan-12bb2019b/" target="_blank">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></div>
+        <div><p class="contact-type">LinkedIn</p><p class="contact-val">sajid-adnan-12bb2019b</p></div>
+      </a>
+      <div class="contact-row" style="cursor:default;">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><p class="contact-type">Location</p><p class="contact-val">Dhaka, Bangladesh · Open to remote</p></div>
+      </div>
+    </div>
+    <div class="fi fi-d2">
+      <div class="contact-map">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <strong>Dhaka, Bangladesh</strong>
+        <p>Open to international opportunities</p>
+        <a href="https://www.linkedin.com/in/sajid-adnan-12bb2019b/" target="_blank" class="btn-blue" style="font-size:12px;padding:10px 20px;margin-top:8px;">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed with care · <span>S M Sajid Adnan</span> · Dhaka, Bangladesh · 2025</p>
+</footer>
+
+<script>
+// FADE IN
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+// CAROUSEL
+const track = document.getElementById('cTrack');
+const cards = track.querySelectorAll('.cert-card');
+const dotsEl = document.getElementById('cDots');
+const prevBtn = document.getElementById('cPrev');
+const nextBtn = document.getElementById('cNext');
+let current = 0;
+
+function getVisible() {
+  if (window.innerWidth <= 560) return 1;
+  if (window.innerWidth <= 960) return 2;
+  return 3;
+}
+
+function buildDots() {
+  dotsEl.innerHTML = '';
+  const vis = getVisible();
+  const total = Math.ceil(cards.length / vis);
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('button');
+    d.className = 'carr-dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Slide ' + (i+1));
+    d.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(d);
+  }
+}
+
+function goTo(idx) {
+  const vis = getVisible();
+  const total = Math.ceil(cards.length / vis);
+  current = Math.max(0, Math.min(idx, total - 1));
+  const cardW = cards[0].getBoundingClientRect().width;
+  const gap = 24;
+  track.style.transform = `translateX(-${current * (cardW * vis + gap * vis)}px)`;
+  dotsEl.querySelectorAll('.carr-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+}
+
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+buildDots();
+window.addEventListener('resize', () => { buildDots(); goTo(0); });
+
+// touch swipe
+let startX = 0;
+track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+track.addEventListener('touchend', e => {
+  const diff = startX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 40) diff > 0 ? goTo(current + 1) : goTo(current - 1);
+});
+</script>
+</body>
+</html>
